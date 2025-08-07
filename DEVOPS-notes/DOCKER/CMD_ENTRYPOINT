@@ -1,0 +1,39 @@
+--------------------
+# EXAMPLE-1
+--------------------
+
+vi Dockerfile-cmd
+FROM ubuntu
+CMD [“echo”, “GOOD MORNING”]
+docker build –t img-cmd –f Dockerfile-cmd .
+docker run img-cmd			            # Output --> GOOD MORNING
+docker run img-cmd echo “GOOD EVENING”	      # Output --> GOOD EVENING
+
+vi Dockerfile-entry
+FROM ubuntu
+ENTRYPOINT [“echo”, “GOOD MORNING”]
+docker build –t img-entry –f Dockerfile-entry .
+docker run img-entry 			           # Output --> GOOD MORNING
+docker run img-entry “GOOD EVENING”		    # Output --> GOOD MORNING GOOD EVENING
+
+vi Dockerfile-entry-cmd
+FROM ubuntu
+ENTRYPOINT [“echo”]
+CMD [“GOOD MORNING”, “GOOD EVENING”]
+docker build –t img-entry-cmd –f Dockerfile-entry-cmd .
+docker run img-entry-cmd 			            # Output --> GOOD MORNING
+docker run img-entry-cmd “GOOD AFTERNOON”	  # Output --> GOOD AFTERNOON
+
+--------------------
+# EXAMPLE-2
+--------------------
+vi Dockerfile
+
+FROM ubuntu
+RUN apt update 
+ENTRYPOINT ["apt", "install", "-y"]
+CMD ["git"]  # Default package to install
+
+docker build -t my-image .
+docker run my-image                        # Output: Git will be installed
+docker run my image apache2 tree           # Output: Apache2 will be installed (instead of git)
